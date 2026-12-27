@@ -1,0 +1,259 @@
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 16px 6vw; position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--ink) 80%, transparent); backdrop-filter: blur(12px); }
+.logo { font-size: 1.6rem; }
+.nav nav { display: flex; align-items: center; gap: 24px; }
+
+.hero { text-align: center; padding: 48px 0 20px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 65%, var(--glow), var(--ink) 70%); }
+.hero h1 { font-size: clamp(2.6rem, 8vw, 6.5rem); padding: 0 16px;
+  background: linear-gradient(100deg, var(--pearl) 30%, var(--gold) 50%, var(--pearl) 70%) 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 6s linear infinite; }
+
+.stage { --w: 230px; --r: 300px; position: relative; height: 500px; display: grid;
+  place-items: center; perspective: 1300px; cursor: grab; touch-action: pan-y; user-select: none; }
+.stage:active { cursor: grabbing; }
+.ring { width: var(--w); height: 340px; position: relative; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(-4deg) rotateY(var(--turn)); }
+.panel { position: absolute; inset: 0; border: 1px solid var(--gold);
+  border-radius: 130px 130px 0 0; overflow: hidden; backface-visibility: hidden;
+  transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r));
+  box-shadow: 0 0 40px rgba(216, 184, 120, 0.25); }
+.panel .art { height: 100%; }
+.panel span { color: #fff; text-shadow: 0 2px 8px #000; position: absolute; bottom: 10px; width: 100%; font: 1.5rem "Bodoni Moda", serif; }
+.floor { position: absolute; bottom: 10px; width: min(700px, 90%); height: 60px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(216, 184, 120, 0.4), transparent); }
+
+.art { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; position: relative;
+  background: radial-gradient(circle at 50% 30%, #4a2338, #12060d 75%); }
+.art i { position: absolute; inset: 14% 14% 8%;
+  background: linear-gradient(110deg, var(--tone) 20%, #fff6 45%, var(--tone) 60%, #000a); }
+
+.marquee { overflow: hidden; white-space: pre; background: var(--gold); color: var(--ink);
+  padding: 12px 0; font: 1.3rem "Bodoni Moda", serif; }
+.marquee div { display: inline-block; animation: slide 40s linear infinite; }
+
+.collection { padding: 80px 6vw; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 24px; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; }
+.filters [aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 36px; perspective: 1000px; }
+.card { position: relative; padding: 14px 14px 20px; background: var(--wine);
+  transform-style: preserve-3d; transition: transform 0.15s ease-out; }
+.card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #fff3, transparent 55%); }
+.card:hover::after { opacity: 1; }
+.card .art { border-radius: 140px 140px 0 0; margin-bottom: 14px; transform: translateZ(35px); }
+.card h3 { transform: translateZ(25px); }
+.card p { margin-bottom: 12px; }
+
+.overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+  padding: 20px; background: #000b; }
+.modal { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+  width: min(680px, 100%); max-height: 90vh; overflow: auto; padding: 24px;
+  background: var(--wine); border: 1px solid var(--gold); animation: flip 0.6s ease-out; }
+.modal button { margin: 0 10px 10px 0; }
+.price { font-size: 1.5rem; color: var(--gold); margin: 16px 0; }
+
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; width: min(360px, 100%);
+  padding: 30px 24px; overflow: auto; background: var(--wine); border-left: 1px solid var(--gold);
+  transform: translateX(100%); visibility: hidden; transition: transform 0.4s, visibility 0.4s; }
+.drawer.open { transform: none; visibility: visible; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0; }
+footer { text-align: center; padding: 30px; }
+
+@keyframes shine { to { background-position: -250% 0; } }
+@keyframes slide { to { transform: translateX(-50%); } }
+@keyframes flip { from { transform: perspective(900px) rotateY(-70deg); opacity: 0; } }
+@media (max-width: 600px) { .stage { --w: 160px; --r: 210px; height: 420px; } .ring { height: 240px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero h1, .marquee div, .modal { animation: none; }
+}
+.nav nav { gap: 14px; }
+.nav .dot { width: 22px; height: 22px; padding: 0; border-radius: 50%; }
+.nav .dot.emerald { background: #0f5a47; }
+.nav .dot.midnight { background: #24386f; }
+.nav .dot.ivory { background: #f7f1e6; }
+.nav .dot[aria-pressed="true"] { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Hover: photo bari ho, poori ghoome aur badal jaye */
+.art { perspective: 900px; background: none; }
+.spin { position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.5, 0, 0.2, 1); }
+.spin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  border-radius: 130px 130px 0 0; border: 1px solid var(--gold);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.spin .back { transform: rotateY(180deg); }
+.panel { overflow: visible; border: 0; box-shadow: none; transition: transform 0.5s; }
+.panel:hover { transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r)) scale(1.15); }
+.card .art { transition: transform 0.5s; }
+.card:hover { z-index: 2; }
+.card:hover .art { transform: translateZ(45px) scale(1.08); }
+.panel:hover .spin, .card:hover .spin { transform: rotateY(540deg); }
+@media (prefers-reduced-motion: reduce) { .spin { transition: none; } }
+
+.nav nav { flex-wrap: wrap; justify-content: flex-end; }
+.wa { background: #25d366; color: #05210f; font-weight: 500; padding: 9px 16px; border-radius: 30px; }
+
+/* Teeno colors ka mixture: behta hua rang + mouse ki roshni */
+.atelier { position: relative; overflow: hidden; isolation: isolate; text-align: center;
+  padding: 100px 6vw; color: #fff; text-shadow: 0 1px 8px #000a;
+  background: linear-gradient(120deg, #0f5a47, #24386f, #b9a77f, #0f5a47);
+  background-size: 300% 300%; animation: flow 12s ease infinite; }
+.atelier::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #f7f1e6aa, transparent); }
+.studio { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px;
+  max-width: 900px; margin: 40px auto 0; padding: 24px; border: 1px solid #fff6; border-radius: 24px;
+  background: #0004; backdrop-filter: blur(12px); }
+.showcase { position: relative; height: 420px; overflow: hidden; perspective: 900px; }
+.dress { position: absolute; inset: 20px 15% 40px; transform-style: preserve-3d;
+  animation: arrive 1.2s ease-out, sway 6s ease-in-out 1.2s infinite; }
+.dress i { position: absolute; inset: 0;
+  background: linear-gradient(110deg, var(--tone) 25%, #fff 46%, var(--tone) 60%, #0008) 0 / 250% 100%;
+  animation: shine 4s linear infinite; }
+.podium { position: absolute; bottom: 8px; left: 10%; right: 10%; height: 36px; border-radius: 50%;
+  background: radial-gradient(closest-side, #fff9, transparent); }
+.showcase em { position: absolute; bottom: 0; width: 5px; height: 5px; border-radius: 50%;
+  background: #ffe9b0; box-shadow: 0 0 10px #ffe9b0; opacity: 0; animation: rise 7s linear infinite; }
+.options { display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pick b { width: 100%; font-weight: 500; }
+.atelier .pick button { color: #fff; border-color: #fff8; border-radius: 30px; }
+.atelier .pick button[aria-pressed="true"] { background: #fff; color: #10231d; text-shadow: none; }
+.options .wa { align-self: center; text-shadow: none; }
+
+@keyframes arrive { from { transform: rotateY(-360deg) scale(0.4); opacity: 0; } }
+@keyframes sway { 50% { transform: rotateY(28deg); } }
+@keyframes rise { 20% { opacity: 1; } to { transform: translateY(-400px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .dress, .dress i, .showcase em { animation: none; } }
+
+.foot { text-align: left; padding: 60px 6vw 24px; background: var(--wine);
+  border-top: 3px solid; border-image: linear-gradient(90deg, #0f5a47, #24386f, #f7f1e6) 1; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 40px; }
+.cols a { display: block; margin-top: 8px; }
+.cols a:hover { color: var(--gold); }
+.foot > p { text-align: center; opacity: 0.7; }
+
+@keyframes flow { 50% { background-position: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .atelier { animation: none; } }
+
+.dress img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #fff9;
+  border-radius: 160px 160px 14px 14px; box-shadow: 0 20px 50px #000a; }
+.showcase em { z-index: 2; }
+
+/* Cinematic opening: parde khulte hain */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  pointer-events: none; animation: gone 0.1s 2.6s forwards; }
+.intro::before, .intro::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.5%;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 30px, var(--wine) 60px, var(--ink) 90px);
+  animation: curtain 1.2s 1.4s cubic-bezier(0.7, 0, 0.3, 1) forwards; }
+.intro::before { left: 0; border-right: 2px solid var(--gold); --to: -101%; }
+.intro::after { right: 0; border-left: 2px solid var(--gold); --to: 101%; }
+.intro b { z-index: 1; font: 400 clamp(2.4rem, 8vw, 6rem) "Bodoni Moda", serif; color: var(--gold);
+  animation: title 2.4s ease forwards; }
+@keyframes curtain { to { transform: translateX(var(--to)); } }
+@keyframes title { 0% { opacity: 0; letter-spacing: 0.3em; } 40%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gone { to { visibility: hidden; } }
+
+.order { display: block; text-align: center; margin-bottom: 14px; }
+
+/* Scroll par sections 3D mein uthte hain (jin browsers mein support ho) */
+@supports (animation-timeline: view()) {
+  .collection h2, .grid, .studio, .cols { animation: rise3d linear both;
+    animation-timeline: view(); animation-range: entry 0% entry 60%; }
+}
+@keyframes rise3d { from { opacity: 0; translate: 0 80px; scale: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none; }
+  .collection h2, .grid, .studio, .cols { animation: none; }
+}
+
+
+.hero { position: relative; }
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.petals i { position: absolute; top: -30px; width: 14px; height: 18px; border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #ffd9e2, #c9486d); opacity: 0.75; animation: petal linear infinite; }
+@keyframes petal { to { translate: 90px 900px; rotate: x 720deg; } }
+
+.banner { min-height: 70vh; display: grid; place-content: center; justify-items: center; gap: 20px;
+  text-align: center; padding: 40px 6vw; color: #fff; background-size: cover; background-position: center;
+  box-shadow: inset 0 0 0 100vmax #0007; }
+.banner h2 { font-size: clamp(2.4rem, 7vw, 5rem); margin: 0; }
+.banner a { border: 1px solid #fff; border-radius: 40px; padding: 12px 28px; transition: 0.3s; }
+.banner a:hover { background: #fff; color: #111; }
+@media (hover: hover) { .banner { background-attachment: fixed; } }
+
+@media (prefers-reduced-motion: reduce) { .petals { display: none; } .banner { background-attachment: scroll; } }
+
+/* Scrollbar chupayen, scroll chalta rahega */
+html { scrollbar-width: none; overflow-x: hidden; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+
+.collection h2, .studio + h2 { text-align: center; }
+.collection h2::after { content: "✦"; display: block; font-size: 1.2rem; color: var(--gold); margin-top: 8px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent) center / 220px 1px no-repeat;
+  text-shadow: 0 0 10px var(--gold); }
+.filters { justify-content: center; }
+
+.float { position: fixed; right: 20px; bottom: 20px; z-index: 15; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 28px; background: #25d366; color: #05210f;
+  animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 #25d36699; } 100% { box-shadow: 0 0 0 18px #25d36600; } }
+@media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+
+/* RF monogram */
+.mono { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: 3px;
+  color: var(--gold); font: 1.15rem "Bodoni Moda", serif; letter-spacing: -0.05em; }
+.logo { display: flex; align-items: center; gap: 14px; }
+.intro b { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.intro .mono { width: 110px; height: 110px; font-size: 3rem; }
+
+/* Zyada khuli jagah, kam chamak */
+.collection, .atelier { padding-top: 130px; padding-bottom: 130px; }
+.grid { gap: 52px 44px; }
+.foot { padding-top: 90px; }
+.petals i { opacity: 0.5; }
+.petals i:nth-child(even) { display: none; }
+.float { animation-iteration-count: 3; }
+
+.spark { position: fixed; z-index: 90; pointer-events: none; color: var(--gold);
+  text-shadow: 0 0 8px var(--gold); animation: fall 0.9s ease-out forwards; }
+@keyframes fall { to { translate: var(--dx) 45px; rotate: 180deg; scale: 0.2; opacity: 0; } }
+
+/* Hero background: video ya 3D ghoomte ring */
+.hero { isolation: isolate; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;
+  opacity: 0.45; pointer-events: none; }
+.silk { perspective: 800px; overflow: hidden; }
+.silk i { position: absolute; top: 50%; left: 50%; width: 70vmax; height: 70vmax; margin: -35vmax;
+  border-radius: 42%; border: 2px solid var(--gold); box-shadow: inset 0 0 80px var(--glow);
+  animation: orbit 18s linear infinite; }
+.silk i:nth-child(2) { animation-duration: 25s; animation-delay: -8s; }
+.silk i:nth-child(3) { animation-duration: 32s; animation-delay: -15s; }
+@keyframes orbit { to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); } }
+
+/* Glassmorphism */
+.nav, .card, .modal, .drawer, .studio {
+  background: color-mix(in srgb, var(--wine) 50%, transparent);
+  backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); }
+.card, .modal, .studio { border: 1px solid #ffffff38; border-radius: 22px;
+  box-shadow: 0 20px 50px #0004, inset 0 1px 0 #ffffff40; }
+.drawer { background: color-mix(in srgb, var(--wine) 75%, transparent); }
+.collection { background: radial-gradient(circle at 15% 30%, var(--glow), transparent 40%),
+  radial-gradient(circle at 85% 75%, var(--glow), transparent 40%); }
+@media (prefers-reduced-motion: reduce) { .silk i { animation: none; } }
+
+
+/* 3D lookbook */
+.lookbook { padding: 110px 0; text-align: center; overflow: hidden;
+  background: radial-gradient(circle, var(--glow), transparent 70%); }
+.flow { position: relative; height: 440px; perspective: 1200px; transform-style: preserve-3d; }
+.lookbook .slide { position: absolute; top: 0; left: calc(50% - 150px); width: 300px; height: 420px;
+  padding: 0; overflow: hidden; border-radius: 160px 160px 20px 20px; background: var(--wine);
+  box-shadow: 0 30px 60px #0008; transition: transform 0.9s, opacity 0.9s; }
+.slide img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 600px) { .lookbook .slide { left: calc(50% - 110px); width: 220px; height: 330px; }
+  .flow { height: 350px; } }

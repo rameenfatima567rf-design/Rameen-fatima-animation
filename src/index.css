@@ -1,0 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Jost:wght@300;500&display=swap");
+
+:root { --ink: #061a15; --wine: #0d2f26; --glow: #17604a; --pearl: #f4efe3; --gold: #d9b56c; }
+:root[data-theme="midnight"] { --ink: #070b1a; --wine: #131c3d; --glow: #2b3f86; --pearl: #eef1fa; --gold: #c9d3ee; }
+:root[data-theme="ivory"] { --ink: #f7f1e6; --wine: #fffdf8; --glow: #e7d3b4; --pearl: #241a14; --gold: #8a6423; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Jost", sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--pearl);
+  background: var(--ink);
+  overflow-x: hidden;
+}
+h1, h2, h3, .logo { font-family: "Bodoni Moda", serif; font-weight: 400; line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--pearl);
+  background: transparent;
+  border: 1px solid var(--gold);
+  padding: 10px 22px;
+  transition: background 0.3s, color 0.3s;
+}
+button:hover { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
